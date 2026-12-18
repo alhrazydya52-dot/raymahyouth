@@ -450,6 +450,10 @@
                     </button>
                 </div>
 
+                <div id="projects-diagnostic" class="bg-blue-50 border border-blue-200 text-blue-900 rounded-xl p-4 mb-4 text-sm" role="status">
+                    حالة تحميل المشاريع: لم يبدأ الفحص بعد.
+                </div>
+
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-right border-collapse">
@@ -586,11 +590,21 @@
     let projectsLoadState = 'لم يبدأ التحميل';
     let projectsLoadError = '';
 
+    function updateProjectsDiagnostic(message, isError = false) {
+        const panel = document.getElementById('projects-diagnostic');
+        if (!panel) return;
+        panel.textContent = message;
+        panel.className = isError
+            ? 'bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 mb-4 text-sm'
+            : 'bg-blue-50 border border-blue-200 text-blue-900 rounded-xl p-4 mb-4 text-sm';
+    }
+
     async function loadDataFromFirebase() {
         if (!db) {
             projectsLoadState = 'Firebase غير مهيأ';
             projectsLoadError = 'تعذر إنشاء اتصال Firestore';
             console.error(projectsLoadError);
+            updateProjectsDiagnostic(projectsLoadError, true);
             return;
         }
 
@@ -608,6 +622,7 @@
         try {
             projectsLoadState = 'جارٍ تحميل المشاريع';
             projectsLoadError = '';
+            updateProjectsDiagnostic('جارٍ الاتصال بقاعدة raymahyouth وقراءة مجموعة projects...');
             const snapshot = await db.collection('projects').get();
             const loadedProjects = [];
             snapshot.forEach(doc => loadedProjects.push({ ...doc.data(), id: doc.id }));
@@ -622,6 +637,9 @@
             loadedProjects.sort((a, b) => getTime(b.createdAt) - getTime(a.createdAt));
             projects = loadedProjects;
             projectsLoadState = `تم تحميل ${projects.length} مشروع`;
+            updateProjectsDiagnostic(
+                `نجحت قراءة Firestore. المشروع: raymahyouth | المجموعة: projects | عدد المستندات المستلمة: ${snapshot.size} | عدد السجلات المعروضة: ${projects.length}`
+            );
 
             renderPublicProjects();
             // تحديث جدول الإدارة أيضاً إذا كانت لوحة الإدارة مفتوحة
@@ -634,6 +652,10 @@
             projectsLoadState = 'فشل تحميل المشاريع';
             projectsLoadError = error && (error.code || error.message) ? `${error.code || ''} ${error.message || ''}`.trim() : String(error);
             console.error('Firestore projects read failed:', error);
+            updateProjectsDiagnostic(
+                `فشلت قراءة Firestore. رمز الخطأ: ${projectsLoadError}`,
+                true
+            );
             const container = document.getElementById('public-projects-container');
             const noMsg = document.getElementById('no-projects-msg');
             if (container && noMsg) {
@@ -897,6 +919,13 @@
         const tbody = document.getElementById('admin-projects-tbody');
         tbody.innerHTML = '';
         
+        if (!projects.length) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = '<td colspan="5" class="p-5 text-center text-gray-500">لا توجد سجلات محمّلة حالياً. راجع رسالة تشخيص الاتصال أعلاه.</td>';
+            tbody.appendChild(tr);
+            return;
+        }
+
         projects.forEach(proj => {
             const tr = document.createElement('tr');
             tr.className = "hover:bg-gray-50 transition-colors border-b border-gray-100";
