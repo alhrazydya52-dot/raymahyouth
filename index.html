@@ -582,60 +582,59 @@
     // عرض البيانات الافتراضية فوراً لسرعة الموقع
     renderPublicSettings();
 
-    // 3. جلب البيانات من Firebase بالخلفية
+    // 3. جلب البيانات من Firebase بالخلفية — فصل الإعدادات عن المشاريع
     async function loadDataFromFirebase() {
-        if(!db) return;
+        const container = document.getElementById('public-projects-container');
+        const noMsg = document.getElementById('no-projects-msg');
+        if (!db) {
+            console.error('Firebase database was not initialized.');
+            if (noMsg) { noMsg.classList.remove('hidden'); noMsg.textContent = 'تعذر الاتصال بقاعدة البيانات: لم يتم تهيئة Firebase.'; }
+            return;
+        }
+
+        // الإعدادات اختيارية؛ فشلها يجب ألا يمنع تحميل المشاريع
         try {
-            const settingsDoc = await db.collection("settings").doc("general").get();
-            if(settingsDoc.exists) {
+            const settingsDoc = await db.collection('settings').doc('general').get();
+            if (settingsDoc.exists) {
                 siteSettings = { ...siteSettings, ...settingsDoc.data() };
-                renderPublicSettings(); 
+                renderPublicSettings();
             }
-            
-            // جلب جميع السجلات دون اشتراط وجود createdAt؛ هذا يحافظ على ظهور المشاريع القديمة.
-            const snapshot = await db.collection("projects").get();
-            projects = [];
-            snapshot.forEach(doc => {
-                const data = doc.data() || {};
-                data.id = doc.id;
-                projects.push(data);
-            });
+        } catch (settingsError) {
+            console.error('Settings loading error:', settingsError);
+        }
 
-            // ترتيب آمن محلياً: السجلات التي لا تملك createdAt تبقى ظاهرة في القائمة.
-            projects.sort((a, b) => {
-                const getTime = value => {
-                    if (!value) return 0;
-                    if (typeof value.toMillis === "function") return value.toMillis();
-                    if (value.seconds) return value.seconds * 1000;
-                    const parsed = Date.parse(value);
-                    return Number.isNaN(parsed) ? 0 : parsed;
-                };
-                return getTime(b.createdAt) - getTime(a.createdAt);
-            });
+        try {
+            const snapshot = await db.collection('projects').get();
+            projects = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            const getTime = value => {
+                if (!value) return 0;
+                if (typeof value.toMillis === 'function') return value.toMillis();
+                if (typeof value.seconds === 'number') return value.seconds * 1000;
+                const parsed = Date.parse(value);
+                return Number.isNaN(parsed) ? 0 : parsed;
+            };
+            projects.sort((a, b) => getTime(b.createdAt) - getTime(a.createdAt));
             renderPublicProjects();
+            console.info('Firebase projects loaded:', projects.length);
 
-            // === [الجزء الجديد] فحص هل الزائر قادم من رابط مشاركة؟ ===
-            const urlParams = new URLSearchParams(window.location.search);
-            const sharedProjectId = urlParams.get('project');
-            if(sharedProjectId) {
-                // نؤخر الفتح قليلاً حتى نتأكد من رسم الصفحة بالكامل
-                setTimeout(() => { openSingleProject(sharedProjectId); }, 300);
-            }
-            
-        } catch (error) {
-            console.error("Error fetching data: ", error);
-            // إظهار سبب العطل في سجل المتصفح بدلاً من إخفائه.
-            const container = document.getElementById('public-projects-container');
-            const noMsg = document.getElementById('no-projects-msg');
-            if (container && noMsg) {
+            if (projects.length === 0 && noMsg) {
                 noMsg.classList.remove('hidden');
-                noMsg.innerHTML = '<div class="text-red-500 text-3xl mb-3"><i class="fas fa-triangle-exclamation"></i></div><h3 class="text-lg font-bold text-red-600">تعذر تحميل المشاريع من قاعدة البيانات</h3><p class="text-sm text-gray-500 mt-2">افتح Console لمعرفة تفاصيل الخطأ.</p>';
+                noMsg.innerHTML = '<h3 class="text-xl font-bold text-gray-300">لا توجد سجلات في مجموعة projects.</h3>';
+            }
+
+            const sharedProjectId = new URLSearchParams(window.location.search).get('project');
+            if (sharedProjectId) setTimeout(() => openSingleProject(sharedProjectId), 300);
+        } catch (error) {
+            console.error('Projects loading/rendering error:', error);
+            if (noMsg) {
+                noMsg.classList.remove('hidden');
+                noMsg.innerHTML = '<div class="text-red-500 text-3xl mb-3"><i class="fas fa-triangle-exclamation"></i></div><h3 class="text-lg font-bold text-red-600">تعذر تحميل المشاريع</h3><p class="text-sm text-gray-300 mt-2">افتح Console وانسخ رسالة الخطأ لإرسالها للدعم الفني.</p>';
             }
         }
     }
-    
-    // استدعاء جلب البيانات بعد ثانية لضمان سرعة عرض الموقع للزوار
-    window.onload = () => { setTimeout(loadDataFromFirebase, 500); };
+
+    // هذا الملف موضوع في نهاية الصفحة؛ DOMContentLoaded أكثر أماناً من تعيين window.onload
+    document.addEventListener('DOMContentLoaded', loadDataFromFirebase);
 
     // 4. دوال عرض الموقع العام (Public View)
     function renderPublicSettings() {
