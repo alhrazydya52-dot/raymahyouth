@@ -241,7 +241,7 @@
                 </div>
             </div>
 
-            <div id="public-projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            <div id="public-projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><div class="col-span-full text-center py-8 text-gray-300"><i class="fas fa-spinner fa-spin ml-2"></i> جارٍ تحميل المشاريع والأنشطة...</div></div>
             
             <div id="no-projects-msg" class="hidden text-center py-10">
                 <div class="text-gray-600 text-6xl mb-4"><i class="fas fa-folder-open"></i></div>
@@ -599,7 +599,11 @@
             : 'bg-blue-50 border border-blue-200 text-blue-900 rounded-xl p-4 mb-4 text-sm';
     }
 
-    async function loadDataFromFirebase() {
+    let projectsLoadPromise = null;
+
+    async function loadDataFromFirebase(forceRefresh = false) {
+        // منع تكرار طلبات القراءة إذا بدأ التحميل من الصفحة ولوحة الإدارة معاً
+        if (projectsLoadPromise && !forceRefresh) return projectsLoadPromise;
         if (!db) {
             projectsLoadState = 'Firebase غير مهيأ';
             projectsLoadError = 'تعذر إنشاء اتصال Firestore';
@@ -608,63 +612,85 @@
             return;
         }
 
-        // لا نجعل تعطل وثيقة الإعدادات يمنع تحميل المشاريع
-        try {
-            const settingsDoc = await db.collection('settings').doc('general').get();
-            if (settingsDoc.exists) {
-                siteSettings = { ...siteSettings, ...settingsDoc.data() };
-                renderPublicSettings();
-            }
-        } catch (settingsError) {
-            console.error('تعذر تحميل إعدادات الموقع (لن يتوقف تحميل المشاريع):', settingsError);
-        }
+        projectsLoadState = 'جارٍ تحميل المشاريع';
+        projectsLoadError = '';
+        updateProjectsDiagnostic('جارٍ تحميل المشاريع والأنشطة...');
+
+        projectsLoadPromise = (async () => {
+            // طلب الإعدادات والمشاريع بالتوازي؛ لا ننتظر الإعدادات قبل عرض المشاريع
+            const settingsTask = db.collection('settings').doc('general').get()
+                .then(settingsDoc => {
+                    if (settingsDoc.exists) {
+                        siteSettings = { ...siteSettings, ...settingsDoc.data() };
+                        renderPublicSettings();
+                    }
+                })
+                .catch(settingsError => {
+                    console.warn('تعذر تحميل إعدادات الموقع:', settingsError);
+                });
+
+            const projectsTask = db.collection('projects').get()
+                .then(snapshot => {
+                    const loadedProjects = [];
+                    snapshot.forEach(doc => loadedProjects.push({ ...doc.data(), id: doc.id }));
+
+                    const getTime = value => {
+                        if (!value) return 0;
+                        if (typeof value.toMillis === 'function') return value.toMillis();
+                        if (typeof value.seconds === 'number') return value.seconds * 1000;
+                        const parsed = Date.parse(value);
+                        return Number.isNaN(parsed) ? 0 : parsed;
+                    };
+
+                    loadedProjects.sort((a, b) => getTime(b.createdAt) - getTime(a.createdAt));
+                    projects = loadedProjects;
+                    projectsLoadState = `تم تحميل ${projects.length} مشروع`;
+
+                    renderPublicProjects();
+                    renderAdminProjectsTable();
+
+                    updateProjectsDiagnostic(
+                        `تم تحميل ${snapshot.size} مشروع/نشاط بنجاح من قاعدة البيانات.`
+                    );
+                    console.info('Firestore projects loaded:', projects.length);
+
+                    const sharedProjectId = new URLSearchParams(window.location.search).get('project');
+                    if (sharedProjectId) setTimeout(() => openSingleProject(sharedProjectId), 300);
+                })
+                .catch(error => {
+                    projectsLoadState = 'فشل تحميل المشاريع';
+                    projectsLoadError = error && (error.code || error.message)
+                        ? `${error.code || ''} ${error.message || ''}`.trim()
+                        : String(error);
+                    console.error('Firestore projects read failed:', error);
+
+                    updateProjectsDiagnostic(`تعذر تحميل المشاريع: ${projectsLoadError}`, true);
+
+                    const container = document.getElementById('public-projects-container');
+                    const noMsg = document.getElementById('no-projects-msg');
+                    if (container) {
+                        container.innerHTML = `
+                            <div class="col-span-full text-center py-8 text-white">
+                                <p class="font-bold text-red-300">تعذر تحميل المشاريع والأنشطة حالياً.</p>
+                                <p class="text-sm text-gray-300 mt-2" dir="ltr">${projectsLoadError}</p>
+                                <button onclick="loadDataFromFirebase(true)" class="mt-4 bg-ycr-red text-white px-5 py-2 rounded-lg font-bold">إعادة المحاولة</button>
+                            </div>`;
+                    }
+                    if (noMsg) noMsg.classList.add('hidden');
+
+                    const tbody = document.getElementById('admin-projects-tbody');
+                    if (tbody) {
+                        tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-red-600">تعذر تحميل المشاريع: ${projectsLoadError}</td></tr>`;
+                    }
+                });
+
+            await Promise.allSettled([settingsTask, projectsTask]);
+        })();
 
         try {
-            projectsLoadState = 'جارٍ تحميل المشاريع';
-            projectsLoadError = '';
-            updateProjectsDiagnostic('جارٍ الاتصال بقاعدة raymahyouth وقراءة مجموعة projects...');
-            const snapshot = await db.collection('projects').get();
-            const loadedProjects = [];
-            snapshot.forEach(doc => loadedProjects.push({ ...doc.data(), id: doc.id }));
-
-            const getTime = value => {
-                if (!value) return 0;
-                if (typeof value.toMillis === 'function') return value.toMillis();
-                if (typeof value.seconds === 'number') return value.seconds * 1000;
-                const parsed = Date.parse(value);
-                return Number.isNaN(parsed) ? 0 : parsed;
-            };
-            loadedProjects.sort((a, b) => getTime(b.createdAt) - getTime(a.createdAt));
-            projects = loadedProjects;
-            projectsLoadState = `تم تحميل ${projects.length} مشروع`;
-            updateProjectsDiagnostic(
-                `نجحت قراءة Firestore. المشروع: raymahyouth | المجموعة: projects | عدد المستندات المستلمة: ${snapshot.size} | عدد السجلات المعروضة: ${projects.length}`
-            );
-
-            renderPublicProjects();
-            // تحديث جدول الإدارة أيضاً إذا كانت لوحة الإدارة مفتوحة
-            renderAdminProjectsTable();
-            console.info('Firestore projects loaded:', projects.length, projects.map(p => ({ id: p.id, title: p.title })));
-
-            const sharedProjectId = new URLSearchParams(window.location.search).get('project');
-            if (sharedProjectId) setTimeout(() => openSingleProject(sharedProjectId), 300);
-        } catch (error) {
-            projectsLoadState = 'فشل تحميل المشاريع';
-            projectsLoadError = error && (error.code || error.message) ? `${error.code || ''} ${error.message || ''}`.trim() : String(error);
-            console.error('Firestore projects read failed:', error);
-            updateProjectsDiagnostic(
-                `فشلت قراءة Firestore. رمز الخطأ: ${projectsLoadError}`,
-                true
-            );
-            const container = document.getElementById('public-projects-container');
-            const noMsg = document.getElementById('no-projects-msg');
-            if (container && noMsg) {
-                noMsg.classList.remove('hidden');
-                noMsg.innerHTML = `<div class="text-red-500 text-3xl mb-3"><i class="fas fa-triangle-exclamation"></i></div><h3 class="text-lg font-bold text-red-600">تعذر تحميل المشاريع</h3><p class="text-sm text-gray-500 mt-2" dir="ltr">${projectsLoadError}</p>`;
-            }
-            // إظهار الخطأ داخل جدول الإدارة عند فتحه
-            const tbody = document.getElementById('admin-projects-tbody');
-            if (tbody) tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-red-600">تعذر تحميل المشاريع: ${projectsLoadError}</td></tr>`;
+            await projectsLoadPromise;
+        } finally {
+            projectsLoadPromise = null;
         }
     }
 
@@ -771,7 +797,7 @@
                 // === [الجزء الجديد] تحديث بطاقة المشروع لتشمل زر المشاركة والفتح المستقل ===
                 card.innerHTML = `
                     <div class="h-56 relative overflow-hidden bg-gray-900 border-b-4 border-ycr-red cursor-pointer" onclick="openSingleProject('${proj.id}')">
-                        <img src="${proj.img || 'https://via.placeholder.com/600x400?text=بدون+صورة'}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                        <img src="${proj.img || 'https://via.placeholder.com/600x400?text=بدون+صورة'}" alt="${proj.title}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80 group-hover:opacity-100">
                         <div class="absolute top-4 right-4 ${badgeColor} text-xs font-bold px-3 py-1 rounded-full shadow-md border border-white/20">
                             ${proj.category}
                         </div>
