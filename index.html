@@ -41,8 +41,8 @@
 <style>
     html { scroll-behavior: smooth; }
     .hero-bg {
-        background: linear-gradient(rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.9)), 
-                    url('https://images.unsplash.com/photo-1529070538774-1843cb1665e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+        background: linear-gradient(rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.9)),
+                    url('https://images.unsplash.com/photo-1529070538774-1843cb1665e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&q=60') center/cover fixed;
     }
     .section-title {
         position: relative;
@@ -105,15 +105,16 @@
 <body class="bg-ycr-gray text-gray-800 antialiased font-sans">
 
 <div id="public-view" class="block">
-    
+
     <nav class="fixed w-full z-50 bg-white shadow-md border-b-[3px] border-ycr-red transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20 md:h-24">
                 <div class="flex items-center gap-3 md:gap-4">
                     <div class="h-14 w-14 md:h-16 md:w-16 bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center p-1 overflow-hidden shrink-0">
-                        <img id="pub-logo-img" src="logo.jpg" alt="شعار المجلس" 
-                             onerror="this.onerror=null; this.outerHTML='<div id=\'pub-logo-fallback\' class=\'font-bold text-ycr-red font-heading text-lg md:text-xl\'>YCR</div>'" 
+                        <img id="pub-logo-img" src="logo.jpg" alt="شعار المجلس"
+                             onerror="this.onerror=null; this.classList.add('hidden'); const fb=document.getElementById('pub-logo-fallback'); if(fb) fb.classList.remove('hidden');"
                              class="h-full w-full object-contain">
+                        <div id="pub-logo-fallback" class="hidden font-bold text-ycr-red font-heading text-lg md:text-xl">YCR</div>
                     </div>
                     <div>
                         <h1 id="pub-site-name" class="text-lg md:text-2xl font-black text-ycr-black font-heading leading-tight tracking-wide">مجلس شباب ريمة</h1>
@@ -126,18 +127,18 @@
                     <a href="#about" class="text-ycr-black hover:text-ycr-red font-bold transition-colors">عن المجلس</a>
                     <a href="#goals" class="text-ycr-black hover:text-ycr-red font-bold transition-colors">الأهداف</a>
                     <a href="#projects" class="text-ycr-black hover:text-ycr-red font-bold transition-colors">المشاريع والأنشطة</a>
-                    
+
                     <a href="org-chart.html" target="_blank" class="text-ycr-black hover:text-ycr-red font-bold transition-colors flex items-center gap-1">
                         <i class="fas fa-sitemap text-sm"></i> الهيكل التنظيمي
                     </a>
                     <a href="https://26september.raymahyouth.org" target="_blank" rel="noopener noreferrer" class="text-ycr-black hover:text-ycr-red font-bold transition-colors flex items-center gap-1">
-    <i class="fas fa-camera text-sm"></i> 26 سبتمبر
+                        <i class="fas fa-camera text-sm"></i> 26 سبتمبر
                     </a>
                     <a href="#contact" class="bg-ycr-red hover:bg-ycr-darkred text-white px-5 py-2 rounded-full font-bold transition-colors shadow-md">تواصل معنا</a>
                 </div>
 
                 <div class="lg:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-ycr-black hover:text-ycr-red focus:outline-none transition-colors">
+                    <button id="mobile-menu-btn" type="button" class="text-ycr-black hover:text-ycr-red focus:outline-none transition-colors">
                         <i class="fas fa-bars text-3xl"></i>
                     </button>
                 </div>
@@ -150,16 +151,18 @@
                 <a href="#about" class="block px-4 py-3 text-ycr-black font-bold hover:bg-gray-50 hover:text-ycr-red rounded-md">عن المجلس</a>
                 <a href="#goals" class="block px-4 py-3 text-ycr-black font-bold hover:bg-gray-50 hover:text-ycr-red rounded-md">الأهداف</a>
                 <a href="#projects" class="block px-4 py-3 text-ycr-black font-bold hover:bg-gray-50 hover:text-ycr-red rounded-md">المشاريع والأنشطة</a>
-                
+
                 <a href="org-chart.html" target="_blank" class="block px-4 py-3 bg-red-50 text-ycr-red font-bold hover:bg-red-100 rounded-md border border-red-100 flex items-center">
                     <i class="fas fa-sitemap ml-2"></i> الهيكل التنظيمي للإدارة
                 </a>
                 <a href="https://26september.raymahyouth.org" target="_blank" rel="noopener noreferrer" class="block px-4 py-3 text-ycr-black hover:text-ycr-red font-bold transition-colors flex items-center">
-    <i class="fas fa-camera ml-2"></i> صمّم صورتك بمناسبة 26 سبتمبر
+                    <i class="fas fa-camera ml-2"></i> صمّم صورتك بمناسبة 26 سبتمبر
                 </a>
             </div>
         </div>
-    </nav> <section id="home" class="hero-bg relative min-h-screen flex items-center justify-center pt-24 pb-12">
+    </nav>
+
+    <section id="home" class="hero-bg relative min-h-screen flex items-center justify-center pt-24 pb-12">
         <div class="max-w-5xl mx-auto px-4 text-center relative z-10 mt-10">
             <div class="inline-block mb-6 md:mb-8 animate-bounce">
                 <span class="bg-ycr-red text-white px-5 py-2 rounded-full text-sm font-bold tracking-wider shadow-[0_0_15px_rgba(220,38,38,0.5)] border border-red-400">
@@ -220,9 +223,8 @@
                 </div>
                 <p class="text-ycr-red font-bold text-lg mt-4 md:mt-0">يسعى المجلس لتحقيق الأهداف العامة التالية:</p>
             </div>
-            
-            <div id="pub-goals-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                </div>
+
+            <div id="pub-goals-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
         </div>
     </section>
 
@@ -231,18 +233,22 @@
             <div class="text-center mb-12">
                 <span class="text-ycr-red font-bold text-sm tracking-widest mb-2 block uppercase">أعمالنا ومبادراتنا</span>
                 <h2 class="text-3xl md:text-4xl font-black text-white font-heading section-title relative inline-block mb-8">المشاريع والأنشطة</h2>
-                
+
                 <div class="flex flex-wrap justify-center gap-2 md:gap-4 mt-8" id="portfolio-filters">
-                    <button class="filter-btn active bg-ycr-red text-white px-5 py-2 rounded-full font-bold text-sm transition-colors border border-transparent" data-filter="all">الكل</button>
-                    <button class="filter-btn bg-transparent text-gray-300 hover:text-white border border-gray-600 hover:border-gray-400 px-5 py-2 rounded-full font-bold text-sm transition-colors" data-filter="التعليم">التعليم</button>
-                    <button class="filter-btn bg-transparent text-gray-300 hover:text-white border border-gray-600 hover:border-gray-400 px-5 py-2 rounded-full font-bold text-sm transition-colors" data-filter="الصحة">الصحة</button>
-                    <button class="filter-btn bg-transparent text-gray-300 hover:text-white border border-gray-600 hover:border-gray-400 px-5 py-2 rounded-full font-bold text-sm transition-colors" data-filter="الإغاثة">الإغاثة</button>
-                    <button class="filter-btn bg-transparent text-gray-300 hover:text-white border border-gray-600 hover:border-gray-400 px-5 py-2 rounded-full font-bold text-sm transition-colors" data-filter="التمكين">التمكين والمشاريع</button>
+                    <button type="button" class="filter-btn active bg-ycr-red text-white px-5 py-2 rounded-full font-bold text-sm transition-colors border border-transparent" data-filter="all">الكل</button>
+                    <button type="button" class="filter-btn bg-transparent text-gray-300 hover:text-white border border-gray-600 hover:border-gray-400 px-5 py-2 rounded-full font-bold text-sm transition-colors" data-filter="التعليم">التعليم</button>
+                    <button type="button" class="filter-btn bg-transparent text-gray-300 hover:text-white border border-gray-600 hover:border-gray-400 px-5 py-2 rounded-full font-bold text-sm transition-colors" data-filter="الصحة">الصحة</button>
+                    <button type="button" class="filter-btn bg-transparent text-gray-300 hover:text-white border border-gray-600 hover:border-gray-400 px-5 py-2 rounded-full font-bold text-sm transition-colors" data-filter="الإغاثة">الإغاثة</button>
+                    <button type="button" class="filter-btn bg-transparent text-gray-300 hover:text-white border border-gray-600 hover:border-gray-400 px-5 py-2 rounded-full font-bold text-sm transition-colors" data-filter="التمكين">التمكين والمشاريع</button>
                 </div>
             </div>
 
-            <div id="public-projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><div class="col-span-full text-center py-8 text-gray-300"><i class="fas fa-spinner fa-spin ml-2"></i> جارٍ تحميل المشاريع والأنشطة...</div></div>
-            
+            <div id="public-projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="col-span-full text-center py-8 text-gray-300">
+                    <i class="fas fa-spinner fa-spin ml-2"></i> جارٍ تحميل المشاريع والأنشطة...
+                </div>
+            </div>
+
             <div id="no-projects-msg" class="hidden text-center py-10">
                 <div class="text-gray-600 text-6xl mb-4"><i class="fas fa-folder-open"></i></div>
                 <h3 class="text-xl font-bold text-gray-400">لا توجد مشاريع في هذا القسم حالياً</h3>
@@ -256,14 +262,14 @@
                 <div>
                     <h4 class="text-white text-2xl font-black font-heading mb-4">مجلس شباب ريمة</h4>
                     <p class="text-gray-400 font-medium max-w-md mx-auto md:mx-0">هيئة شبابية مستقلة تعمل على توحيد جهود الشباب، وتنمية قدراتهم، وإشراكهم بفاعلية في بناء وتنمية المجتمع وحماية الثوابت الوطنية.</p>
-                    
+
                     <div class="flex space-x-4 space-x-reverse mt-6 justify-center md:justify-start">
-                        <a id="pub-link-fb" href="#" target="_blank" class="hidden w-12 h-12 rounded-full bg-gray-800 items-center justify-center hover:bg-ycr-red hover:text-white transition-colors text-lg"><i class="fab fa-facebook-f"></i></a>
-                        <a id="pub-link-tw" href="#" target="_blank" class="hidden w-12 h-12 rounded-full bg-gray-800 items-center justify-center hover:bg-ycr-red hover:text-white transition-colors text-lg"><i class="fab fa-twitter"></i></a>
-                        <a id="pub-link-wa" href="https://wa.me/967773156266" target="_blank" class="flex w-12 h-12 rounded-full bg-gray-800 items-center justify-center hover:bg-ycr-red hover:text-white transition-colors text-lg"><i class="fab fa-whatsapp"></i></a>
+                        <a id="pub-link-fb" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-12 h-12 rounded-full bg-gray-800 items-center justify-center hover:bg-ycr-red hover:text-white transition-colors text-lg"><i class="fab fa-facebook-f"></i></a>
+                        <a id="pub-link-tw" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-12 h-12 rounded-full bg-gray-800 items-center justify-center hover:bg-ycr-red hover:text-white transition-colors text-lg"><i class="fab fa-twitter"></i></a>
+                        <a id="pub-link-wa" href="https://wa.me/967773156266" target="_blank" rel="noopener noreferrer" class="flex w-12 h-12 rounded-full bg-gray-800 items-center justify-center hover:bg-ycr-red hover:text-white transition-colors text-lg"><i class="fab fa-whatsapp"></i></a>
                     </div>
                 </div>
-                
+
                 <div class="flex flex-col justify-center items-center md:items-end">
                     <h4 class="text-white text-xl font-bold mb-4 font-heading">تواصل معنا</h4>
                     <a id="pub-link-phone" href="tel:773156266" dir="ltr" class="font-bold text-gray-300 hover:text-ycr-red text-xl mb-2 transition-colors flex items-center gap-3">
@@ -274,11 +280,11 @@
                     </a>
                 </div>
             </div>
-            
+
             <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center text-sm font-medium">
                 <p>&copy; 2026 جميع الحقوق محفوظة لمجلس شباب ريمة (YCR).</p>
                 <p>&copy; 2026 م.ضياء الحرازي </p>
-                <button id="open-admin-login" class="mt-4 md:mt-0 text-gray-500 hover:text-white transition-colors flex items-center gap-2">
+                <button id="open-admin-login" type="button" class="mt-4 md:mt-0 text-gray-500 hover:text-white transition-colors flex items-center gap-2">
                     <i class="fas fa-lock text-xs"></i> الدخول للوحة التحكم والإدارة
                 </button>
             </div>
@@ -288,10 +294,10 @@
 
 <div id="single-project-modal" class="fixed inset-0 bg-black/90 z-[150] hidden items-center justify-center p-4 backdrop-blur-sm overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-3xl w-full my-8 overflow-hidden shadow-2xl relative">
-        <button onclick="closeSingleProject()" class="absolute top-4 right-4 bg-black/50 text-white hover:bg-red-600 w-10 h-10 rounded-full flex items-center justify-center transition-colors z-10"><i class="fas fa-times text-xl"></i></button>
-        
-        <img id="sp-img" src="" class="w-full h-64 md:h-96 object-cover border-b-4 border-ycr-red">
-        
+        <button type="button" onclick="closeSingleProject()" class="absolute top-4 right-4 bg-black/50 text-white hover:bg-red-600 w-10 h-10 rounded-full flex items-center justify-center transition-colors z-10"><i class="fas fa-times text-xl"></i></button>
+
+        <img id="sp-img" src="" alt="صورة النشاط" class="w-full h-64 md:h-96 object-cover border-b-4 border-ycr-red bg-gray-900">
+
         <div class="p-6 md:p-8">
             <div class="flex items-center gap-3 mb-4">
                 <span id="sp-cat" class="bg-ycr-red text-white text-xs font-bold px-3 py-1 rounded-full"></span>
@@ -299,10 +305,10 @@
             </div>
             <h2 id="sp-title" class="text-2xl md:text-3xl font-black font-heading text-ycr-black mb-6"></h2>
             <p id="sp-desc" class="text-gray-700 text-lg leading-loose whitespace-pre-line"></p>
-            
+
             <div class="mt-8 pt-6 border-t border-gray-100 text-center">
                 <p class="text-sm text-gray-500 font-bold mb-3">شارك هذا النشاط</p>
-                <button onclick="shareCurrentProject()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-full font-bold transition-colors shadow-md flex items-center justify-center gap-2 mx-auto">
+                <button type="button" onclick="shareCurrentProject()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-full font-bold transition-colors shadow-md flex items-center justify-center gap-2 mx-auto">
                     <i class="fab fa-whatsapp text-xl"></i> مشاركة عبر واتساب
                 </button>
             </div>
@@ -320,8 +326,8 @@
         <div class="space-y-4">
             <input type="password" id="admin-password" placeholder="كلمة المرور" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-ycr-red focus:border-ycr-red outline-none text-left" dir="ltr">
             <p id="login-error" class="text-red-500 text-xs hidden font-bold">كلمة المرور غير صحيحة!</p>
-            <button id="login-submit" class="w-full bg-ycr-black hover:bg-gray-800 text-white font-bold py-3 rounded-xl transition-colors">تسجيل الدخول</button>
-            <button id="login-cancel" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2 rounded-xl transition-colors">إلغاء والعودة للموقع</button>
+            <button id="login-submit" type="button" class="w-full bg-ycr-black hover:bg-gray-800 text-white font-bold py-3 rounded-xl transition-colors">تسجيل الدخول</button>
+            <button id="login-cancel" type="button" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2 rounded-xl transition-colors">إلغاء والعودة للموقع</button>
         </div>
     </div>
 </div>
@@ -332,7 +338,7 @@
             <i class="fas fa-cloud text-ycr-red text-xl"></i>
             <h1 class="font-bold font-heading text-lg md:text-xl">إدارة موقع مجلس شباب ريمة</h1>
         </div>
-        <button id="logout-btn" class="bg-ycr-red hover:bg-red-700 text-white px-4 py-1.5 rounded-md text-sm font-bold flex items-center gap-2 transition-colors">
+        <button id="logout-btn" type="button" class="bg-ycr-red hover:bg-red-700 text-white px-4 py-1.5 rounded-md text-sm font-bold flex items-center gap-2 transition-colors">
             <i class="fas fa-globe"></i> العودة للموقع
         </button>
     </header>
@@ -344,26 +350,26 @@
                 <p class="font-bold text-ycr-black">المدير العام</p>
             </div>
             <div class="p-2 space-y-1">
-                <button class="admin-sidebar-item active w-full text-right px-4 py-3 rounded-lg font-bold flex items-center gap-3 transition-colors" data-target="admin-settings">
+                <button type="button" class="admin-sidebar-item active w-full text-right px-4 py-3 rounded-lg font-bold flex items-center gap-3 transition-colors" data-target="admin-settings">
                     <i class="fas fa-sliders-h w-5 text-center"></i> الإعدادات والأدبيات
                 </button>
-                <button class="admin-sidebar-item w-full text-right px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg font-bold flex items-center gap-3 transition-colors" data-target="admin-projects">
+                <button type="button" class="admin-sidebar-item w-full text-right px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg font-bold flex items-center gap-3 transition-colors" data-target="admin-projects">
                     <i class="fas fa-project-diagram w-5 text-center"></i> إدارة الأقسام والمشاريع
                 </button>
             </div>
         </aside>
 
         <main class="flex-1 p-4 md:p-8 overflow-y-auto">
-            
+
             <div id="admin-settings" class="admin-section block max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-200 p-6 md:p-8">
                 <h2 class="text-2xl font-black text-ycr-black font-heading mb-6 border-b pb-4"><i class="fas fa-cog text-gray-400 ml-2"></i> إعدادات الموقع الأساسية</h2>
                 <form id="settings-form" class="space-y-8">
-                    
+
                     <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
                         <h3 class="text-lg font-bold text-ycr-black font-heading mb-4"><i class="fas fa-image text-gray-400 ml-2"></i> شعار المجلس (Logo)</h3>
                         <div class="flex flex-col md:flex-row items-center gap-6">
                             <div class="w-24 h-24 bg-white border-2 border-dashed border-gray-300 rounded-xl flex items-center justify-center overflow-hidden shrink-0">
-                                <img id="admin-logo-preview" src="logo.jpg" onerror="this.src=''" class="w-full h-full object-contain">
+                                <img id="admin-logo-preview" src="logo.jpg" onerror="this.classList.add('hidden'); const p=document.getElementById('admin-logo-placeholder'); if(p) p.classList.remove('hidden');" class="w-full h-full object-contain">
                                 <span id="admin-logo-placeholder" class="text-xs text-gray-400 hidden">بدون شعار</span>
                             </div>
                             <div class="flex-1 w-full">
@@ -425,7 +431,7 @@
                             <label class="block text-sm font-bold text-gray-700 mb-2">الرسالة</label>
                             <textarea id="inp-mission" rows="2" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ycr-red outline-none"></textarea>
                         </div>
-                        
+
                         <div class="md:col-span-2 pt-4 border-t border-gray-100">
                             <label class="block text-sm font-bold text-gray-700 mb-2">الأهداف (اكتب كل هدف في سطر جديد ليتم ترقيمه تلقائياً)</label>
                             <textarea id="inp-goals" rows="6" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ycr-red outline-none leading-relaxed"></textarea>
@@ -445,9 +451,14 @@
                         <h2 class="text-2xl font-black text-ycr-black font-heading"><i class="fas fa-folder-open text-gray-400 ml-2"></i> المشاريع والأنشطة</h2>
                         <p class="text-gray-500 text-sm mt-1">أضف الأخبار، التعليم، الصحة، والإغاثة هنا لتظهر في الموقع فوراً.</p>
                     </div>
-                    <button onclick="openProjectModal()" class="bg-ycr-red hover:bg-ycr-darkred text-white font-bold py-3 px-6 rounded-lg transition-colors shadow-md flex items-center gap-2">
-                        <i class="fas fa-plus"></i> إضافة مشروع جديد
-                    </button>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="loadDataFromFirebase(true)" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold py-3 px-4 rounded-lg transition-colors flex items-center gap-2">
+                            <i class="fas fa-sync-alt"></i> تحديث
+                        </button>
+                        <button type="button" onclick="openProjectModal(false)" class="bg-ycr-red hover:bg-ycr-darkred text-white font-bold py-3 px-6 rounded-lg transition-colors shadow-md flex items-center gap-2">
+                            <i class="fas fa-plus"></i> إضافة مشروع جديد
+                        </button>
+                    </div>
                 </div>
 
                 <div id="projects-diagnostic" class="bg-blue-50 border border-blue-200 text-blue-900 rounded-xl p-4 mb-4 text-sm" role="status">
@@ -466,8 +477,7 @@
                                     <th class="p-4 font-bold w-32 text-center">الإجراءات</th>
                                 </tr>
                             </thead>
-                            <tbody id="admin-projects-tbody" class="divide-y divide-gray-100">
-                                </tbody>
+                            <tbody id="admin-projects-tbody" class="divide-y divide-gray-100"></tbody>
                         </table>
                     </div>
                 </div>
@@ -481,16 +491,16 @@
     <div class="bg-white rounded-2xl w-full max-w-2xl shadow-2xl my-8">
         <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50 rounded-t-2xl">
             <h3 id="modal-title" class="text-xl font-black font-heading text-ycr-black">إضافة مشروع جديد</h3>
-            <button onclick="closeProjectModal()" class="text-gray-400 hover:text-red-500 text-2xl"><i class="fas fa-times"></i></button>
+            <button type="button" onclick="closeProjectModal()" class="text-gray-400 hover:text-red-500 text-2xl"><i class="fas fa-times"></i></button>
         </div>
         <div class="p-6 space-y-5">
             <input type="hidden" id="proj-id">
-            
+
             <div>
                 <label class="block text-sm font-bold text-gray-700 mb-2">عنوان المشروع / النشاط <span class="text-red-500">*</span></label>
                 <input type="text" id="proj-title" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ycr-red outline-none">
             </div>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-2">القسم التابع له <span class="text-red-500">*</span></label>
@@ -512,10 +522,11 @@
                 <div class="flex items-center gap-4">
                     <input type="file" id="proj-img-file" accept="image/*" class="text-sm text-gray-500 file:mr-0 file:ml-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-bold file:bg-red-50 file:text-ycr-red hover:file:bg-red-100 w-full cursor-pointer">
                 </div>
-                <input type="hidden" id="proj-img-base64"> 
+                <p id="img-load-status" class="text-xs text-blue-700 mt-2 hidden"></p>
+                <input type="hidden" id="proj-img-base64">
                 <div id="img-preview-container" class="mt-3 hidden">
-                    <img id="proj-img-preview" src="" class="project-img-preview border border-gray-200">
-                    <button onclick="removeProjImg()" class="text-red-500 text-xs font-bold mt-2"><i class="fas fa-trash"></i> إزالة الصورة</button>
+                    <img id="proj-img-preview" src="" alt="معاينة الصورة" class="project-img-preview border border-gray-200">
+                    <button type="button" onclick="removeProjImg()" class="text-red-500 text-xs font-bold mt-2"><i class="fas fa-trash"></i> إزالة الصورة</button>
                 </div>
             </div>
 
@@ -525,8 +536,8 @@
             </div>
         </div>
         <div class="p-6 border-t border-gray-100 bg-gray-50 rounded-b-2xl flex justify-end gap-3">
-            <button onclick="closeProjectModal()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2.5 px-6 rounded-lg transition-colors">إلغاء</button>
-            <button id="btn-save-proj" onclick="saveProject()" class="bg-ycr-red hover:bg-ycr-darkred text-white font-bold py-2.5 px-8 rounded-lg transition-colors shadow-md">حفظ المشروع والنشر</button>
+            <button type="button" onclick="closeProjectModal()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2.5 px-6 rounded-lg transition-colors">إلغاء</button>
+            <button type="button" id="btn-save-proj" onclick="saveProject()" class="bg-ycr-red hover:bg-ycr-darkred text-white font-bold py-2.5 px-8 rounded-lg transition-colors shadow-md">حفظ المشروع والنشر</button>
         </div>
     </div>
 </div>
@@ -548,13 +559,23 @@
         measurementId: "G-M8117JL0DM"
     };
 
-    let db;
+    let db = null;
     try {
         firebase.initializeApp(firebaseConfig);
         db = firebase.firestore();
     } catch (e) {
         console.error("Firebase init error: ", e);
     }
+
+    const FIRESTORE_REST_BASE = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`;
+    const DEFAULT_PLACEHOLDER_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">' +
+        '<rect width="600" height="400" fill="#1f2937"/>' +
+        '<rect x="0" y="392" width="600" height="8" fill="#dc2626"/>' +
+        '<text x="300" y="195" font-family="Arial, sans-serif" font-size="44" font-weight="bold" fill="#dc2626" text-anchor="middle">YCR</text>' +
+        '<text x="300" y="236" font-family="Arial, sans-serif" font-size="22" fill="#9ca3af" text-anchor="middle">مجلس شباب ريمة</text>' +
+        '</svg>'
+    );
 
     // 2. حالة الموقع والبيانات الافتراضية
     let siteSettings = {
@@ -574,21 +595,87 @@
             "التشبيك مع المنظمات المحلية والإقليمية والدولية ذات الاهتمام المشترك.",
             "تعزيز دور المرأة في المجتمع وتمكينها من المشاركة الفاعلة في مختلف المجالات، مع احترام القيم والثوابت الثقافية الاجتماعية."
         ],
-        phone: "773156266", 
-        email: "ycr440@gmail.com", 
-        whatsapp: "967773156266", 
-        facebook: "", 
+        phone: "773156266",
+        email: "ycr440@gmail.com",
+        whatsapp: "967773156266",
+        facebook: "",
         twitter: ""
     };
 
     let projects = [];
-
-    // عرض البيانات الافتراضية فوراً لسرعة الموقع
-    renderPublicSettings();
-
-    // 3. جلب البيانات من Firebase بالخلفية مع فصل الإعدادات عن المشاريع
+    let currentFilter = 'all';
+    let isInitialLoadDone = false;
     let projectsLoadState = 'لم يبدأ التحميل';
     let projectsLoadError = '';
+    let loadGeneration = 0;
+    let projectsLoadPromise = null;
+    let autoOpenedSharedProject = false;
+    let currentSharedProjectId = null;
+    let keepExistingImgOnSave = false;
+    let editingProjectId = '';
+    let settingsFormDirty = false;
+    const projectImageCache = new Map();
+    const inflightImageRequests = new Map();
+
+    // مراجع العناصر الأساسية
+    const loginModal = document.getElementById('login-modal');
+    const pubView = document.getElementById('public-view');
+    const adminView = document.getElementById('admin-view');
+
+    // دوال مساعدة للأمان والقراءة من REST API
+    function escapeHtml(text) {
+        return String(text ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function isSafeImgUrl(url) {
+        if (!url || typeof url !== 'string') return '';
+        const trimmed = url.trim();
+        if (
+            trimmed.startsWith('data:image/') ||
+            trimmed.startsWith('https://') ||
+            trimmed.startsWith('http://') ||
+            trimmed.startsWith('./') ||
+            !trimmed.includes(':')
+        ) {
+            return trimmed;
+        }
+        return '';
+    }
+
+    function safeHref(url) {
+        if (!url || typeof url !== 'string') return '';
+        const trimmed = url.trim();
+        if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) return trimmed;
+        return '';
+    }
+
+    function readRestField(field) {
+        if (!field || typeof field !== 'object') return '';
+        if (field.stringValue !== undefined) return field.stringValue;
+        if (field.timestampValue !== undefined) return field.timestampValue;
+        if (field.integerValue !== undefined) return Number(field.integerValue);
+        if (field.doubleValue !== undefined) return Number(field.doubleValue);
+        if (field.booleanValue !== undefined) return field.booleanValue;
+        if (field.nullValue !== undefined) return '';
+        if (field.arrayValue !== undefined) {
+            return Array.isArray(field.arrayValue.values)
+                ? field.arrayValue.values.map(readRestField)
+                : [];
+        }
+        if (field.mapValue !== undefined && field.mapValue.fields) {
+            const obj = {};
+            Object.keys(field.mapValue.fields).forEach(k => {
+                obj[k] = readRestField(field.mapValue.fields[k]);
+            });
+            return obj;
+        }
+        return '';
+    }
 
     function updateProjectsDiagnostic(message, isError = false) {
         const panel = document.getElementById('projects-diagnostic');
@@ -599,71 +686,244 @@
             : 'bg-blue-50 border border-blue-200 text-blue-900 rounded-xl p-4 mb-4 text-sm';
     }
 
-    let projectsLoadPromise = null;
-
-    async function loadDataFromFirebase(forceRefresh = false) {
-        // منع تكرار طلبات القراءة إذا بدأ التحميل من الصفحة ولوحة الإدارة معاً
-        if (projectsLoadPromise && !forceRefresh) return projectsLoadPromise;
-        if (!db) {
-            projectsLoadState = 'Firebase غير مهيأ';
-            projectsLoadError = 'تعذر إنشاء اتصال Firestore';
-            console.error(projectsLoadError);
-            updateProjectsDiagnostic(projectsLoadError, true);
+    function setImageLoadStatus(text, isWarning = false) {
+        const el = document.getElementById('img-load-status');
+        if (!el) return;
+        if (!text) {
+            el.textContent = '';
+            el.classList.add('hidden');
             return;
         }
+        el.textContent = text;
+        el.className = isWarning
+            ? 'text-xs text-amber-700 font-bold mt-2'
+            : 'text-xs text-blue-700 mt-2';
+    }
 
+    function applyProjectImageToDom(proj) {
+        if (!proj || !proj.id || !proj.img) return;
+        const safeUrl = isSafeImgUrl(proj.img);
+        if (!safeUrl) return;
+        document.querySelectorAll('img[data-proj-img]').forEach(el => {
+            if (el.getAttribute('data-proj-img') === proj.id) {
+                el.src = safeUrl;
+            }
+        });
+        if (currentSharedProjectId === proj.id) {
+            const spImg = document.getElementById('sp-img');
+            if (spImg) spImg.src = safeUrl;
+        }
+    }
+
+    function getSortTime(value) {
+        if (!value) return 0;
+        if (typeof value.toMillis === 'function') return value.toMillis();
+        if (typeof value.seconds === 'number') return value.seconds * 1000;
+        const parsed = Date.parse(value);
+        return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
+    // 3. جلب الإعدادات والمشاريع عبر Firestore REST API (سريع ومستقر)
+    async function fetchSettingsViaRest(bypassCache = false) {
+        const bust = bypassCache ? `?_t=${Date.now()}` : '';
+        const res = await fetch(`${FIRESTORE_REST_BASE}/settings/general${bust}`, bypassCache ? { cache: 'no-store' } : undefined);
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error(`Settings REST HTTP ${res.status}`);
+        const data = await res.json();
+        const f = data.fields || {};
+        const parsed = {};
+        Object.keys(f).forEach(k => {
+            parsed[k] = readRestField(f[k]);
+        });
+        if (!Array.isArray(parsed.goals)) {
+            delete parsed.goals;
+        }
+        return parsed;
+    }
+
+    async function fetchProjectsMetaViaRest(bypassCache = false) {
+        const mask = ['title', 'category', 'date', 'desc', 'createdAt']
+            .map(f => `mask.fieldPaths=${encodeURIComponent(f)}`)
+            .join('&');
+        const allItems = [];
+        let pageToken = '';
+
+        do {
+            const bust = bypassCache ? `&_t=${Date.now()}` : '';
+            const pageParam = pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : '';
+            const url = `${FIRESTORE_REST_BASE}/projects?${mask}&pageSize=100${pageParam}${bust}`;
+            const res = await fetch(url, bypassCache ? { cache: 'no-store' } : undefined);
+            if (!res.ok) throw new Error(`REST HTTP ${res.status}`);
+            const data = await res.json();
+
+            (data.documents || []).forEach(doc => {
+                const f = doc.fields || {};
+                const id = doc.name.split('/').pop();
+                const updateTime = doc.updateTime || '';
+                const cached = projectImageCache.get(id);
+                const hasValidCache = !!(cached && updateTime && cached.updateTime === updateTime);
+
+                allItems.push({
+                    id,
+                    title: String(readRestField(f.title) || ''),
+                    category: String(readRestField(f.category) || '').trim(),
+                    date: String(readRestField(f.date) || ''),
+                    desc: String(readRestField(f.desc) || ''),
+                    createdAt: readRestField(f.createdAt) || doc.createTime || '',
+                    updateTime,
+                    img: hasValidCache ? cached.img : '',
+                    imgLoaded: hasValidCache
+                });
+            });
+
+            pageToken = data.nextPageToken || '';
+        } while (pageToken);
+
+        return allItems;
+    }
+
+    async function fetchProjectImageViaRest(proj) {
+        if (!proj || !proj.id) return '';
+        if (proj.imgLoaded) return proj.img || '';
+
+        const cached = projectImageCache.get(proj.id);
+        if (cached && proj.updateTime && cached.updateTime === proj.updateTime) {
+            proj.img = cached.img;
+            proj.imgLoaded = true;
+            return proj.img;
+        }
+
+        if (inflightImageRequests.has(proj.id)) {
+            return inflightImageRequests.get(proj.id);
+        }
+
+        const req = (async () => {
+            const url = `${FIRESTORE_REST_BASE}/projects/${encodeURIComponent(proj.id)}?mask.fieldPaths=img`;
+            const res = await fetch(url);
+            if (res.status === 404) {
+                proj.img = '';
+                proj.imgLoaded = true;
+                return '';
+            }
+            if (!res.ok) throw new Error(`Image HTTP ${res.status}`);
+            const data = await res.json();
+            const imgData = readRestField((data.fields || {}).img);
+            proj.img = typeof imgData === 'string' ? imgData : '';
+            proj.imgLoaded = true;
+            if (proj.updateTime) {
+                projectImageCache.set(proj.id, { updateTime: proj.updateTime, img: proj.img });
+            }
+            return proj.img;
+        })();
+
+        inflightImageRequests.set(proj.id, req);
+        try {
+            return await req;
+        } finally {
+            inflightImageRequests.delete(proj.id);
+        }
+    }
+
+    async function hydrateProjectImages(targetProjects, gen) {
+        const queue = targetProjects.filter(p => !p.imgLoaded);
+        if (!queue.length) return;
+        const concurrency = 2;
+
+        async function worker() {
+            while (queue.length > 0 && gen === loadGeneration) {
+                const proj = queue.shift();
+                if (!proj) break;
+                try {
+                    await fetchProjectImageViaRest(proj);
+                    if (gen !== loadGeneration) return;
+                    applyProjectImageToDom(proj);
+                } catch (e) {
+                    console.warn('تعذر تحميل صورة المشروع:', proj.id, e);
+                }
+            }
+        }
+
+        await Promise.all(Array.from({ length: Math.min(concurrency, queue.length) }, worker));
+    }
+
+    async function loadDataFromFirebase(forceRefresh = false) {
+        if (projectsLoadPromise && !forceRefresh) return projectsLoadPromise;
+
+        const gen = ++loadGeneration;
         projectsLoadState = 'جارٍ تحميل المشاريع';
         projectsLoadError = '';
         updateProjectsDiagnostic('جارٍ تحميل المشاريع والأنشطة...');
 
-        projectsLoadPromise = (async () => {
-            // طلب الإعدادات والمشاريع بالتوازي؛ لا ننتظر الإعدادات قبل عرض المشاريع
-            const settingsTask = db.collection('settings').doc('general').get()
-                .then(settingsDoc => {
-                    if (settingsDoc.exists) {
-                        siteSettings = { ...siteSettings, ...settingsDoc.data() };
+        const runPromise = (async () => {
+            const settingsTask = (async () => {
+                try {
+                    const restSettings = await fetchSettingsViaRest(forceRefresh);
+                    if (gen !== loadGeneration) return;
+                    if (restSettings) {
+                        siteSettings = { ...siteSettings, ...restSettings };
                         renderPublicSettings();
+                        if (!adminView.classList.contains('hidden') && !settingsFormDirty) {
+                            loadAdminSettings();
+                        }
                     }
-                })
-                .catch(settingsError => {
-                    console.warn('تعذر تحميل إعدادات الموقع:', settingsError);
-                });
+                } catch (restErr) {
+                    console.warn('REST settings fetch failed, trying SDK:', restErr);
+                    if (!db) return;
+                    try {
+                        const settingsDoc = await db.collection('settings').doc('general').get();
+                        if (gen !== loadGeneration) return;
+                        if (settingsDoc.exists) {
+                            siteSettings = { ...siteSettings, ...settingsDoc.data() };
+                            renderPublicSettings();
+                            if (!adminView.classList.contains('hidden') && !settingsFormDirty) {
+                                loadAdminSettings();
+                            }
+                        }
+                    } catch (sdkErr) {
+                        console.warn('تعذر تحميل إعدادات الموقع:', sdkErr);
+                    }
+                }
+            })();
 
-            const projectsTask = db.collection('projects').get()
-                .then(snapshot => {
-                    const loadedProjects = [];
-                    snapshot.forEach(doc => loadedProjects.push({ ...doc.data(), id: doc.id }));
+            const projectsTask = (async () => {
+                try {
+                    const loadedProjects = await fetchProjectsMetaViaRest(forceRefresh);
+                    if (gen !== loadGeneration) return;
 
-                    const getTime = value => {
-                        if (!value) return 0;
-                        if (typeof value.toMillis === 'function') return value.toMillis();
-                        if (typeof value.seconds === 'number') return value.seconds * 1000;
-                        const parsed = Date.parse(value);
-                        return Number.isNaN(parsed) ? 0 : parsed;
-                    };
-
-                    loadedProjects.sort((a, b) => getTime(b.createdAt) - getTime(a.createdAt));
+                    loadedProjects.sort((a, b) => getSortTime(b.createdAt) - getSortTime(a.createdAt));
                     projects = loadedProjects;
+                    isInitialLoadDone = true;
                     projectsLoadState = `تم تحميل ${projects.length} مشروع`;
 
-                    renderPublicProjects();
+                    renderPublicProjects(currentFilter);
                     renderAdminProjectsTable();
-
                     updateProjectsDiagnostic(
-                        `تم تحميل ${snapshot.size} مشروع/نشاط بنجاح من قاعدة البيانات.`
+                        `تم تحميل ${projects.length} مشروع/نشاط بنجاح | جارٍ تحميل الصور بالتدريج...`
                     );
-                    console.info('Firestore projects loaded:', projects.length);
 
-                    const sharedProjectId = new URLSearchParams(window.location.search).get('project');
-                    if (sharedProjectId) setTimeout(() => openSingleProject(sharedProjectId), 300);
-                })
-                .catch(error => {
+                    if (!autoOpenedSharedProject) {
+                        autoOpenedSharedProject = true;
+                        const sharedProjectId = new URLSearchParams(window.location.search).get('project');
+                        if (sharedProjectId) {
+                            setTimeout(() => openSingleProject(sharedProjectId), 150);
+                        }
+                    }
+
+                    await hydrateProjectImages(projects, gen);
+                    if (gen !== loadGeneration) return;
+
+                    const failedImages = projects.filter(p => !p.imgLoaded).length;
+                    updateProjectsDiagnostic(
+                        failedImages > 0
+                            ? `تم تحميل ${projects.length} مشروع/نشاط بنجاح | تعذر تحميل ${failedImages} صورة حالياً.`
+                            : `تم تحميل ${projects.length} مشروع/نشاط وصورها بنجاح | projectId: ${firebaseConfig.projectId}`
+                    );
+                } catch (error) {
+                    if (gen !== loadGeneration) return;
+                    isInitialLoadDone = true;
                     projectsLoadState = 'فشل تحميل المشاريع';
-                    projectsLoadError = error && (error.code || error.message)
-                        ? `${error.code || ''} ${error.message || ''}`.trim()
-                        : String(error);
-                    console.error('Firestore projects read failed:', error);
-
+                    projectsLoadError = error && error.message ? error.message : String(error);
+                    console.error('Projects load failed:', error);
                     updateProjectsDiagnostic(`تعذر تحميل المشاريع: ${projectsLoadError}`, true);
 
                     const container = document.getElementById('public-projects-container');
@@ -672,228 +932,287 @@
                         container.innerHTML = `
                             <div class="col-span-full text-center py-8 text-white">
                                 <p class="font-bold text-red-300">تعذر تحميل المشاريع والأنشطة حالياً.</p>
-                                <p class="text-sm text-gray-300 mt-2" dir="ltr">${projectsLoadError}</p>
-                                <button onclick="loadDataFromFirebase(true)" class="mt-4 bg-ycr-red text-white px-5 py-2 rounded-lg font-bold">إعادة المحاولة</button>
+                                <p class="text-sm text-gray-300 mt-2" dir="ltr">${escapeHtml(projectsLoadError)}</p>
+                                <button type="button" onclick="loadDataFromFirebase(true)" class="mt-4 bg-ycr-red hover:bg-ycr-darkred text-white px-5 py-2 rounded-lg font-bold">إعادة المحاولة</button>
                             </div>`;
                     }
                     if (noMsg) noMsg.classList.add('hidden');
 
                     const tbody = document.getElementById('admin-projects-tbody');
                     if (tbody) {
-                        tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-red-600">تعذر تحميل المشاريع: ${projectsLoadError}</td></tr>`;
+                        tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-red-600">تعذر تحميل المشاريع: ${escapeHtml(projectsLoadError)}</td></tr>`;
                     }
-                });
+                }
+            })();
 
             await Promise.allSettled([settingsTask, projectsTask]);
         })();
 
+        projectsLoadPromise = runPromise;
         try {
-            await projectsLoadPromise;
+            await runPromise;
         } finally {
-            projectsLoadPromise = null;
+            if (gen === loadGeneration) {
+                projectsLoadPromise = null;
+            }
         }
-    }
-
-    // يعمل سواء اكتمل تحميل الصفحة قبل تنفيذ هذا السكربت أو بعده
-    if (document.readyState === 'complete') {
-        setTimeout(loadDataFromFirebase, 300);
-    } else {
-        window.addEventListener('load', () => setTimeout(loadDataFromFirebase, 300), { once: true });
     }
 
     // 4. دوال عرض الموقع العام (Public View)
     function renderPublicSettings() {
         const pubLogoImg = document.getElementById('pub-logo-img');
         const fallback = document.getElementById('pub-logo-fallback');
-        
-        if(siteSettings.logoDataUrl) {
-            pubLogoImg.src = siteSettings.logoDataUrl;
+        const safeLogo = isSafeImgUrl(siteSettings.logoDataUrl);
+
+        if (safeLogo && pubLogoImg) {
+            pubLogoImg.src = safeLogo;
             pubLogoImg.classList.remove('hidden');
-            if(fallback) fallback.classList.add('hidden');
+            if (fallback) fallback.classList.add('hidden');
         }
 
         document.getElementById('pub-site-name').innerText = siteSettings.name || "مجلس شباب ريمة";
         document.title = `${siteSettings.name || "مجلس شباب ريمة"}`;
-        
-        const titleParts = (siteSettings.heroTitle || "").split(' ');
-        if(titleParts.length > 1) {
+
+        const titleParts = (siteSettings.heroTitle || "").trim().split(/\s+/).filter(Boolean);
+        const heroTitleEl = document.getElementById('pub-hero-title');
+        if (titleParts.length > 1) {
             const last = titleParts.pop();
-            document.getElementById('pub-hero-title').innerHTML = `${titleParts.join(' ')} <br><span class="text-ycr-red block mt-2" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">${last}</span>`;
+            heroTitleEl.innerHTML = `${escapeHtml(titleParts.join(' '))} <br><span class="text-ycr-red block mt-2" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">${escapeHtml(last)}</span>`;
         } else {
-            document.getElementById('pub-hero-title').innerText = siteSettings.heroTitle;
+            heroTitleEl.innerText = siteSettings.heroTitle || "";
         }
-        
-        document.getElementById('pub-hero-desc').innerText = siteSettings.heroDesc;
-        document.getElementById('pub-about-text').innerText = siteSettings.about;
-        document.getElementById('pub-vision-text').innerText = siteSettings.vision;
-        document.getElementById('pub-mission-text').innerText = siteSettings.mission;
+
+        document.getElementById('pub-hero-desc').innerText = siteSettings.heroDesc || "";
+        document.getElementById('pub-about-text').innerText = siteSettings.about || "";
+        document.getElementById('pub-vision-text').innerText = siteSettings.vision || "";
+        document.getElementById('pub-mission-text').innerText = siteSettings.mission || "";
 
         const goalsContainer = document.getElementById('pub-goals-container');
-        goalsContainer.innerHTML = '';
-        (siteSettings.goals || []).forEach((goal, index) => {
-            const isLastOdd = (index === siteSettings.goals.length - 1 && siteSettings.goals.length % 2 !== 0);
+        const goalsList = Array.isArray(siteSettings.goals) ? siteSettings.goals : [];
+        goalsContainer.innerHTML = goalsList.map((goal, index) => {
+            const isLastOdd = (index === goalsList.length - 1 && goalsList.length % 2 !== 0);
             const colSpanClass = isLastOdd ? 'md:col-span-2' : '';
-            
-            goalsContainer.innerHTML += `
+            return `
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-start gap-4 card-hover ${colSpanClass}">
                     <div class="list-number shadow-md">${index + 1}</div>
-                    <p class="text-gray-800 font-medium leading-relaxed pt-1 text-lg">${goal}</p>
+                    <p class="text-gray-800 font-medium leading-relaxed pt-1 text-lg">${escapeHtml(goal)}</p>
                 </div>
             `;
-        });
+        }).join('');
 
         // تفعيل أزرار الاتصال والتواصل الاجتماعي
         const phoneEl = document.getElementById('pub-text-phone');
         const phoneLink = document.getElementById('pub-link-phone');
-        if(siteSettings.phone) { phoneEl.innerText = siteSettings.phone; phoneLink.href = `tel:${siteSettings.phone}`; }
+        if (siteSettings.phone) {
+            phoneEl.innerText = siteSettings.phone;
+            phoneLink.href = `tel:${String(siteSettings.phone).replace(/[^0-9+]/g, '')}`;
+        }
 
         const emailEl = document.getElementById('pub-text-email');
         const emailLink = document.getElementById('pub-link-email');
-        if(siteSettings.email) { 
-            emailEl.innerText = siteSettings.email; 
-            emailLink.href = `mailto:${siteSettings.email}`; 
+        if (siteSettings.email) {
+            emailEl.innerText = siteSettings.email;
+            emailLink.href = `mailto:${String(siteSettings.email).trim()}`;
         }
 
         const fbLink = document.getElementById('pub-link-fb');
-        if(siteSettings.facebook) { fbLink.href = siteSettings.facebook; fbLink.classList.remove('hidden'); fbLink.classList.add('flex'); } 
+        const fbUrl = safeHref(siteSettings.facebook);
+        if (fbUrl) { fbLink.href = fbUrl; fbLink.classList.remove('hidden'); fbLink.classList.add('flex'); }
         else { fbLink.classList.add('hidden'); fbLink.classList.remove('flex'); }
 
         const twLink = document.getElementById('pub-link-tw');
-        if(siteSettings.twitter) { twLink.href = siteSettings.twitter; twLink.classList.remove('hidden'); twLink.classList.add('flex'); } 
+        const twUrl = safeHref(siteSettings.twitter);
+        if (twUrl) { twLink.href = twUrl; twLink.classList.remove('hidden'); twLink.classList.add('flex'); }
         else { twLink.classList.add('hidden'); twLink.classList.remove('flex'); }
 
         const waLink = document.getElementById('pub-link-wa');
-        if(siteSettings.whatsapp) { 
-            let waNum = siteSettings.whatsapp.replace(/[^0-9]/g, '');
-            waLink.href = `https://wa.me/${waNum}`; 
-            waLink.classList.remove('hidden'); waLink.classList.add('flex'); 
-        } else { waLink.classList.add('hidden'); waLink.classList.remove('flex'); }
+        if (siteSettings.whatsapp) {
+            const waNum = String(siteSettings.whatsapp).replace(/[^0-9]/g, '');
+            waLink.href = `https://wa.me/${waNum}`;
+            waLink.classList.remove('hidden'); waLink.classList.add('flex');
+        } else {
+            waLink.classList.add('hidden'); waLink.classList.remove('flex');
+        }
     }
 
     function renderPublicProjects(filterCategory = 'all') {
+        currentFilter = filterCategory;
         const container = document.getElementById('public-projects-container');
         const noMsg = document.getElementById('no-projects-msg');
-        container.innerHTML = '';
-        
-        let filtered = projects;
-        if(filterCategory !== 'all') {
-            filtered = projects.filter(p => p.category === filterCategory);
-        }
 
-        if(filtered.length === 0) {
-            noMsg.classList.remove('hidden');
-        } else {
+        if (!isInitialLoadDone && projects.length === 0) {
+            container.innerHTML = '<div class="col-span-full text-center py-8 text-gray-300"><i class="fas fa-spinner fa-spin ml-2"></i> جارٍ تحميل المشاريع والأنشطة...</div>';
             noMsg.classList.add('hidden');
-            filtered.forEach(proj => {
-                const card = document.createElement('div');
-                card.className = "bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-700 card-hover flex flex-col h-full group text-white";
-                
-                let badgeColor = 'bg-ycr-black text-white';
-                if(proj.category === 'التعليم') badgeColor = 'bg-blue-600 text-white';
-                if(proj.category === 'الصحة') badgeColor = 'bg-green-600 text-white';
-                if(proj.category === 'الإغاثة') badgeColor = 'bg-ycr-red text-white';
-                if(proj.category === 'التمكين') badgeColor = 'bg-purple-600 text-white';
-
-                // === [الجزء الجديد] تحديث بطاقة المشروع لتشمل زر المشاركة والفتح المستقل ===
-                card.innerHTML = `
-                    <div class="h-56 relative overflow-hidden bg-gray-900 border-b-4 border-ycr-red cursor-pointer" onclick="openSingleProject('${proj.id}')">
-                        <img src="${proj.img || 'https://via.placeholder.com/600x400?text=بدون+صورة'}" alt="${proj.title}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80 group-hover:opacity-100">
-                        <div class="absolute top-4 right-4 ${badgeColor} text-xs font-bold px-3 py-1 rounded-full shadow-md border border-white/20">
-                            ${proj.category}
-                        </div>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="text-gray-400 text-xs font-bold mb-2"><i class="far fa-calendar-alt ml-1 text-ycr-red"></i> ${proj.date || 'غير محدد'}</div>
-                        <h3 class="text-xl font-bold font-heading mb-3 cursor-pointer hover:text-ycr-red transition-colors" onclick="openSingleProject('${proj.id}')">${proj.title}</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-4 flex-1 line-clamp-3">${proj.desc}</p>
-                        
-                        <div class="border-t border-gray-700 pt-4 mt-2 flex justify-between items-center">
-                            <button onclick="openSingleProject('${proj.id}')" class="text-ycr-red hover:text-white font-bold text-sm transition-colors">اقرأ المزيد <i class="fas fa-arrow-left text-xs mr-1"></i></button>
-                            <button onclick="shareProject('${proj.id}', '${proj.title.replace(/'/g, "\\'")}')" class="text-gray-400 hover:text-green-500 transition-colors w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center" title="مشاركة النشاط">
-                                <i class="fas fa-share-alt"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
+            return;
         }
+
+        container.innerHTML = '';
+
+        let filtered = projects;
+        if (filterCategory !== 'all') {
+            filtered = projects.filter(p => (p.category || '').trim() === filterCategory.trim());
+        }
+
+        if (filtered.length === 0) {
+            noMsg.classList.remove('hidden');
+            return;
+        }
+
+        noMsg.classList.add('hidden');
+        filtered.forEach(proj => {
+            const card = document.createElement('div');
+            card.className = "bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-700 card-hover flex flex-col h-full group text-white";
+
+            let badgeColor = 'bg-ycr-black text-white';
+            if (proj.category === 'التعليم') badgeColor = 'bg-blue-600 text-white';
+            if (proj.category === 'الصحة') badgeColor = 'bg-green-600 text-white';
+            if (proj.category === 'الإغاثة') badgeColor = 'bg-ycr-red text-white';
+            if (proj.category === 'التمكين') badgeColor = 'bg-purple-600 text-white';
+
+            const safeIdAttr = escapeHtml(proj.id);
+            const titleText = escapeHtml(proj.title || 'بدون عنوان');
+            const descText = escapeHtml(proj.desc || '');
+            const catText = escapeHtml(proj.category || 'عام');
+            const dateText = escapeHtml(proj.date || 'غير محدد');
+            const imgSrc = escapeHtml(isSafeImgUrl(proj.img) || DEFAULT_PLACEHOLDER_IMG);
+
+            card.innerHTML = `
+                <div class="h-56 relative overflow-hidden bg-gray-900 border-b-4 border-ycr-red cursor-pointer js-open-proj">
+                    <img data-proj-img="${safeIdAttr}" src="${imgSrc}" alt="${titleText}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                    <div class="absolute top-4 right-4 ${badgeColor} text-xs font-bold px-3 py-1 rounded-full shadow-md border border-white/20">
+                        ${catText}
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <div class="text-gray-400 text-xs font-bold mb-2"><i class="far fa-calendar-alt ml-1 text-ycr-red"></i> ${dateText}</div>
+                    <h3 class="text-xl font-bold font-heading mb-3 cursor-pointer hover:text-ycr-red transition-colors js-open-proj">${titleText}</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4 flex-1 line-clamp-3">${descText}</p>
+
+                    <div class="border-t border-gray-700 pt-4 mt-2 flex justify-between items-center">
+                        <button type="button" class="text-ycr-red hover:text-white font-bold text-sm transition-colors js-open-proj">اقرأ المزيد <i class="fas fa-arrow-left text-xs mr-1"></i></button>
+                        <button type="button" class="text-gray-400 hover:text-green-500 transition-colors w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center js-share-proj" title="مشاركة النشاط">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            card.querySelectorAll('.js-open-proj').forEach(el => {
+                el.addEventListener('click', () => openSingleProject(proj.id));
+            });
+            const shareBtn = card.querySelector('.js-share-proj');
+            if (shareBtn) {
+                shareBtn.addEventListener('click', () => shareProject(proj.id));
+            }
+            const imgEl = card.querySelector('img[data-proj-img]');
+            if (imgEl) {
+                imgEl.addEventListener('error', () => { imgEl.src = DEFAULT_PLACEHOLDER_IMG; });
+            }
+
+            container.appendChild(card);
+        });
     }
 
     // أزرار الفلترة للمشاريع
     document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
+            const targetBtn = e.currentTarget;
             document.querySelectorAll('.filter-btn').forEach(b => {
                 b.classList.remove('bg-ycr-red', 'text-white', 'border-transparent');
                 b.classList.add('bg-transparent', 'text-gray-300', 'border-gray-600');
             });
-            e.target.classList.remove('bg-transparent', 'text-gray-300', 'border-gray-600');
-            e.target.classList.add('bg-ycr-red', 'text-white', 'border-transparent');
-            
-            renderPublicProjects(e.target.getAttribute('data-filter'));
+            targetBtn.classList.remove('bg-transparent', 'text-gray-300', 'border-gray-600');
+            targetBtn.classList.add('bg-ycr-red', 'text-white', 'border-transparent');
+
+            renderPublicProjects(targetBtn.getAttribute('data-filter'));
         });
     });
 
     /* ---------------------------------------------------
        5. دالة ضغط الصور الذكية
     --------------------------------------------------- */
-    function compressImage(file, callback) {
+    function compressImage(file, callback, onError, maxWidth = 600, quality = 0.5) {
         const reader = new FileReader();
-        reader.readAsDataURL(file);
+        reader.onerror = function() {
+            if (onError) onError('تعذر قراءة ملف الصورة.');
+        };
         reader.onload = function(event) {
             const img = new Image();
-            img.src = event.target.result;
+            img.onerror = function() {
+                if (onError) onError('الملف المحدد ليس صورة صالحة.');
+            };
             img.onload = function() {
-                const canvas = document.createElement('canvas');
-                const ctx = canvas.getContext('2d');
-                const MAX_WIDTH = 800; // تصغير عرض الصورة لتخفيف الحجم
-                let width = img.width;
-                let height = img.height;
+                try {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    let width = img.width;
+                    let height = img.height;
 
-                if (width > MAX_WIDTH) {
-                    height *= MAX_WIDTH / width;
-                    width = MAX_WIDTH;
+                    if (width > maxWidth) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    ctx.drawImage(img, 0, 0, width, height);
+                    const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                    callback(dataUrl);
+                } catch (err) {
+                    if (onError) onError('تعذر ضغط الصورة.');
                 }
-                canvas.width = width;
-                canvas.height = height;
-                ctx.drawImage(img, 0, 0, width, height);
-                // ضغط الجودة إلى 60%
-                const dataUrl = canvas.toDataURL('image/jpeg', 0.6);
-                callback(dataUrl);
-            }
-        }
+            };
+            img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
     }
 
     /* ---------------------------------------------------
        6. دوال عرض لوحة التحكم (Admin View)
     --------------------------------------------------- */
+    document.getElementById('settings-form').addEventListener('input', () => {
+        settingsFormDirty = true;
+    });
 
-    // تطبيق الضاغط على الشعار
     document.getElementById('inp-site-logo').addEventListener('change', function(e) {
         const file = e.target.files[0];
-        if(file) {
-            compressImage(file, function(compressedDataUrl) {
+        if (!file) return;
+        compressImage(
+            file,
+            function(compressedDataUrl) {
+                settingsFormDirty = true;
                 siteSettings.logoDataUrl = compressedDataUrl;
-                document.getElementById('admin-logo-preview').src = compressedDataUrl;
-                document.getElementById('admin-logo-preview').classList.remove('hidden');
+                const preview = document.getElementById('admin-logo-preview');
+                preview.src = compressedDataUrl;
+                preview.classList.remove('hidden');
                 document.getElementById('admin-logo-placeholder').classList.add('hidden');
-            });
-        }
+            },
+            function(errMsg) {
+                alert(errMsg);
+            },
+            350,
+            0.7
+        );
     });
 
     function removeSiteLogo() {
+        settingsFormDirty = true;
         siteSettings.logoDataUrl = "";
         document.getElementById('inp-site-logo').value = "";
-        document.getElementById('admin-logo-preview').src = "";
-        document.getElementById('admin-logo-preview').classList.add('hidden');
+        const preview = document.getElementById('admin-logo-preview');
+        preview.src = "";
+        preview.classList.add('hidden');
         document.getElementById('admin-logo-placeholder').classList.remove('hidden');
     }
 
     function loadAdminSettings() {
-        if(siteSettings.logoDataUrl) {
-            document.getElementById('admin-logo-preview').src = siteSettings.logoDataUrl;
-            document.getElementById('admin-logo-preview').classList.remove('hidden');
-            document.getElementById('admin-logo-placeholder').classList.add('hidden');
+        settingsFormDirty = false;
+        const preview = document.getElementById('admin-logo-preview');
+        const placeholder = document.getElementById('admin-logo-placeholder');
+        const safeLogo = isSafeImgUrl(siteSettings.logoDataUrl);
+        if (safeLogo) {
+            preview.src = safeLogo;
+            preview.classList.remove('hidden');
+            placeholder.classList.add('hidden');
         }
 
         document.getElementById('inp-site-name').value = siteSettings.name || "";
@@ -902,8 +1221,8 @@
         document.getElementById('inp-about').value = siteSettings.about || "";
         document.getElementById('inp-vision').value = siteSettings.vision || "";
         document.getElementById('inp-mission').value = siteSettings.mission || "";
-        document.getElementById('inp-goals').value = (siteSettings.goals || []).join('\n');
-        
+        document.getElementById('inp-goals').value = (Array.isArray(siteSettings.goals) ? siteSettings.goals : []).join('\n');
+
         document.getElementById('inp-phone').value = siteSettings.phone || "";
         document.getElementById('inp-email').value = siteSettings.email || "";
         document.getElementById('inp-whatsapp').value = siteSettings.whatsapp || "";
@@ -912,6 +1231,10 @@
     }
 
     async function saveSettings() {
+        if (!db) {
+            alert("تعذر الاتصال بقاعدة البيانات حالياً. تحقق من الاتصال بالإنترنت.");
+            return;
+        }
         const btn = document.getElementById('btn-save-settings');
         btn.innerHTML = '<i class="fas fa-spinner fa-spin ml-2"></i> جاري الحفظ...';
         btn.disabled = true;
@@ -928,15 +1251,17 @@
         siteSettings.whatsapp = document.getElementById('inp-whatsapp').value;
         siteSettings.facebook = document.getElementById('inp-facebook').value;
         siteSettings.twitter = document.getElementById('inp-twitter').value;
-        
+
         try {
             await db.collection("settings").doc("general").set(siteSettings);
+            settingsFormDirty = false;
             renderPublicSettings();
             showActionToast('تم حفظ الإعدادات وتحديث الموقع فوراً');
-        } catch(e) {
-            alert("حدث خطأ أثناء الحفظ. تأكد من الاتصال بالإنترنت و Security Rules.");
+        } catch (e) {
+            const msg = e && (e.code || e.message) ? `${e.code || ''} ${e.message || ''}`.trim() : String(e);
+            alert("حدث خطأ أثناء الحفظ:\n" + msg);
         }
-        
+
         btn.innerHTML = '<i class="fas fa-save ml-2"></i> حفظ التعديلات وتحديث الموقع';
         btn.disabled = false;
     }
@@ -944,10 +1269,12 @@
     function renderAdminProjectsTable() {
         const tbody = document.getElementById('admin-projects-tbody');
         tbody.innerHTML = '';
-        
+
         if (!projects.length) {
             const tr = document.createElement('tr');
-            tr.innerHTML = '<td colspan="5" class="p-5 text-center text-gray-500">لا توجد سجلات محمّلة حالياً. راجع رسالة تشخيص الاتصال أعلاه.</td>';
+            tr.innerHTML = isInitialLoadDone
+                ? '<td colspan="5" class="p-5 text-center text-gray-500">لا توجد سجلات محمّلة حالياً. راجع رسالة تشخيص الاتصال أعلاه.</td>'
+                : '<td colspan="5" class="p-5 text-center text-gray-500"><i class="fas fa-spinner fa-spin ml-2"></i> جارٍ تحميل المشاريع...</td>';
             tbody.appendChild(tr);
             return;
         }
@@ -955,20 +1282,36 @@
         projects.forEach(proj => {
             const tr = document.createElement('tr');
             tr.className = "hover:bg-gray-50 transition-colors border-b border-gray-100";
+
+            const safeIdAttr = escapeHtml(proj.id);
+            const titleText = escapeHtml(proj.title || 'بدون عنوان');
+            const catText = escapeHtml(proj.category || 'غير محدد');
+            const dateText = escapeHtml(proj.date || '');
+            const imgSrc = escapeHtml(isSafeImgUrl(proj.img) || DEFAULT_PLACEHOLDER_IMG);
+
             tr.innerHTML = `
                 <td class="p-3">
-                    <img src="${proj.img || 'https://via.placeholder.com/150'}" class="w-16 h-12 object-cover rounded-lg shadow-sm border border-gray-200">
+                    <img data-proj-img="${safeIdAttr}" src="${imgSrc}" alt="${titleText}" class="w-16 h-12 object-cover rounded-lg shadow-sm border border-gray-200 bg-gray-900">
                 </td>
-                <td class="p-3 font-bold text-gray-800">${proj.title}</td>
-                <td class="p-3 text-sm text-gray-600"><span class="bg-gray-100 px-3 py-1 rounded-full font-bold border border-gray-200">${proj.category}</span></td>
-                <td class="p-3 text-sm text-gray-500" dir="ltr">${proj.date}</td>
+                <td class="p-3 font-bold text-gray-800">${titleText}</td>
+                <td class="p-3 text-sm text-gray-600"><span class="bg-gray-100 px-3 py-1 rounded-full font-bold border border-gray-200">${catText}</span></td>
+                <td class="p-3 text-sm text-gray-500" dir="ltr">${dateText}</td>
                 <td class="p-3 text-center">
                     <div class="flex items-center justify-center gap-2">
-                        <button onclick="editProject('${proj.id}')" class="text-blue-600 bg-blue-50 hover:bg-blue-100 w-8 h-8 rounded-lg transition-colors"><i class="fas fa-edit"></i></button>
-                        <button onclick="deleteProject('${proj.id}')" class="text-red-600 bg-red-50 hover:bg-red-100 w-8 h-8 rounded-lg transition-colors"><i class="fas fa-trash"></i></button>
+                        <button type="button" class="text-blue-600 bg-blue-50 hover:bg-blue-100 w-8 h-8 rounded-lg transition-colors js-edit-proj"><i class="fas fa-edit"></i></button>
+                        <button type="button" class="text-red-600 bg-red-50 hover:bg-red-100 w-8 h-8 rounded-lg transition-colors js-delete-proj"><i class="fas fa-trash"></i></button>
                     </div>
                 </td>
             `;
+
+            const editBtn = tr.querySelector('.js-edit-proj');
+            const deleteBtn = tr.querySelector('.js-delete-proj');
+            const imgEl = tr.querySelector('img[data-proj-img]');
+
+            if (editBtn) editBtn.addEventListener('click', () => editProject(proj.id));
+            if (deleteBtn) deleteBtn.addEventListener('click', () => deleteProject(proj.id));
+            if (imgEl) imgEl.addEventListener('error', () => { imgEl.src = DEFAULT_PLACEHOLDER_IMG; });
+
             tbody.appendChild(tr);
         });
     }
@@ -976,25 +1319,39 @@
     /* ---------------------------------------------------
        7. عمليات المشاريع (إضافة / تعديل / حذف) مع السحابة
     --------------------------------------------------- */
-    
-    // تطبيق ضاغط الصور على صور المشاريع
     document.getElementById('proj-img-file').addEventListener('change', function(e) {
         const file = e.target.files[0];
-        if(file) {
-            const btn = document.getElementById('btn-save-proj');
-            if(btn) { btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري معالجة الصورة...'; btn.disabled = true; }
-            
-            compressImage(file, function(compressedDataUrl) {
+        if (!file) return;
+
+        const btn = document.getElementById('btn-save-proj');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري معالجة الصورة...';
+        btn.disabled = true;
+        setImageLoadStatus('');
+
+        compressImage(
+            file,
+            function(compressedDataUrl) {
+                keepExistingImgOnSave = false;
                 document.getElementById('proj-img-base64').value = compressedDataUrl;
                 document.getElementById('proj-img-preview').src = compressedDataUrl;
                 document.getElementById('img-preview-container').classList.remove('hidden');
-                
-                if(btn) { btn.innerHTML = 'حفظ المشروع والنشر'; btn.disabled = false; }
-            });
-        }
+                btn.innerHTML = 'حفظ المشروع والنشر';
+                btn.disabled = false;
+            },
+            function(errMsg) {
+                alert(errMsg);
+                e.target.value = '';
+                btn.innerHTML = 'حفظ المشروع والنشر';
+                btn.disabled = false;
+            },
+            600,
+            0.5
+        );
     });
 
     function removeProjImg() {
+        keepExistingImgOnSave = false;
+        setImageLoadStatus('');
         document.getElementById('proj-img-file').value = '';
         document.getElementById('proj-img-base64').value = '';
         document.getElementById('proj-img-preview').src = '';
@@ -1002,91 +1359,162 @@
     }
 
     function openProjectModal(isEdit = false) {
-        document.getElementById('project-modal').classList.remove('hidden');
-        document.getElementById('project-modal').classList.add('flex');
-        
-        if(!isEdit) {
+        const modal = document.getElementById('project-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        if (!isEdit) {
+            editingProjectId = '';
+            keepExistingImgOnSave = false;
+            setImageLoadStatus('');
             document.getElementById('modal-title').innerText = "إضافة نشاط أو مشروع جديد";
             document.getElementById('proj-id').value = '';
             document.getElementById('proj-title').value = '';
             document.getElementById('proj-desc').value = '';
+            document.getElementById('proj-category').value = 'التعليم';
             document.getElementById('proj-date').value = new Date().toISOString().split('T')[0];
             removeProjImg();
+            const btn = document.getElementById('btn-save-proj');
+            btn.innerHTML = 'حفظ المشروع والنشر';
+            btn.disabled = false;
         }
     }
 
     function closeProjectModal() {
-        document.getElementById('project-modal').classList.add('hidden');
-        document.getElementById('project-modal').classList.remove('flex');
+        editingProjectId = '';
+        keepExistingImgOnSave = false;
+        setImageLoadStatus('');
+        const btn = document.getElementById('btn-save-proj');
+        btn.innerHTML = 'حفظ المشروع والنشر';
+        btn.disabled = false;
+        const modal = document.getElementById('project-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
     }
 
     async function saveProject() {
+        if (!db) {
+            alert("تعذر الاتصال بقاعدة البيانات حالياً. تحقق من الاتصال بالإنترنت.");
+            return;
+        }
+
         const idVal = document.getElementById('proj-id').value;
-        const title = document.getElementById('proj-title').value;
+        const title = document.getElementById('proj-title').value.trim();
         const cat = document.getElementById('proj-category').value;
         const date = document.getElementById('proj-date').value;
         const desc = document.getElementById('proj-desc').value;
-        const img = document.getElementById('proj-img-base64').value; 
-        
-        if(!title) { alert("يرجى كتابة عنوان المشروع"); return; }
+        const img = document.getElementById('proj-img-base64').value;
+
+        if (!title) { alert("يرجى كتابة عنوان المشروع"); return; }
 
         const btn = document.getElementById('btn-save-proj');
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري النشر السحابي...';
         btn.disabled = true;
 
         try {
-            if(idVal) {
-                await db.collection("projects").doc(idVal).update({
-                    title: title, category: cat, date: date, desc: desc, img: img
-                });
+            if (idVal) {
+                const payload = { title: title, category: cat, date: date, desc: desc };
+                if (!keepExistingImgOnSave) {
+                    payload.img = img;
+                }
+                await db.collection("projects").doc(idVal).update(payload);
                 showActionToast('تم تعديل المشروع وتحديثه بنجاح');
             } else {
                 await db.collection("projects").add({
-                    title: title, category: cat, date: date, desc: desc, img: img,
+                    title: title,
+                    category: cat,
+                    date: date,
+                    desc: desc,
+                    img: img,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 showActionToast('تم نشر المشروع الجديد بنجاح');
             }
             closeProjectModal();
-            await loadDataFromFirebase();
+            await loadDataFromFirebase(true);
         } catch (error) {
-            alert("حدث خطأ أثناء حفظ المشروع. تأكد من صلاحيات فايربيس.");
+            const msg = error && (error.code || error.message) ? `${error.code || ''} ${error.message || ''}`.trim() : String(error);
+            alert("حدث خطأ أثناء حفظ المشروع:\n" + msg);
         }
-        
+
         btn.innerHTML = 'حفظ المشروع والنشر';
         btn.disabled = false;
     }
 
-    function editProject(id) {
+    async function editProject(id) {
         const p = projects.find(x => x.id === id);
-        if(p) {
-            document.getElementById('modal-title').innerText = "تعديل بيانات المشروع";
-            document.getElementById('proj-id').value = p.id;
-            document.getElementById('proj-title').value = p.title;
-            document.getElementById('proj-category').value = p.category;
-            document.getElementById('proj-date').value = p.date;
-            document.getElementById('proj-desc').value = p.desc;
-            
-            document.getElementById('proj-img-file').value = '';
-            if(p.img) {
+        if (!p) return;
+
+        editingProjectId = id;
+        document.getElementById('modal-title').innerText = "تعديل بيانات المشروع";
+        document.getElementById('proj-id').value = p.id;
+        document.getElementById('proj-title').value = p.title || '';
+        document.getElementById('proj-category').value = p.category || 'التعليم';
+        document.getElementById('proj-date').value = p.date || '';
+        document.getElementById('proj-desc').value = p.desc || '';
+        document.getElementById('proj-img-file').value = '';
+        setImageLoadStatus('');
+
+        openProjectModal(true);
+
+        if (p.imgLoaded) {
+            keepExistingImgOnSave = false;
+            if (p.img) {
                 document.getElementById('proj-img-base64').value = p.img;
-                document.getElementById('proj-img-preview').src = p.img;
+                document.getElementById('proj-img-preview').src = isSafeImgUrl(p.img) || DEFAULT_PLACEHOLDER_IMG;
                 document.getElementById('img-preview-container').classList.remove('hidden');
             } else {
                 removeProjImg();
             }
-            openProjectModal(true);
+            return;
+        }
+
+        // جلب الصورة أولاً قبل التعديل حتى لا تُحذف خطأً عند حفظ النص
+        keepExistingImgOnSave = true;
+        document.getElementById('proj-img-base64').value = '';
+        document.getElementById('img-preview-container').classList.add('hidden');
+        const btn = document.getElementById('btn-save-proj');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري جلب الصورة...';
+        btn.disabled = true;
+        setImageLoadStatus('جارٍ تحميل الصورة الحالية للمشروع...');
+
+        try {
+            const loadedImg = await fetchProjectImageViaRest(p);
+            if (editingProjectId !== id) return;
+            applyProjectImageToDom(p);
+            keepExistingImgOnSave = false;
+            setImageLoadStatus('');
+            if (loadedImg) {
+                document.getElementById('proj-img-base64').value = loadedImg;
+                document.getElementById('proj-img-preview').src = isSafeImgUrl(loadedImg) || DEFAULT_PLACEHOLDER_IMG;
+                document.getElementById('img-preview-container').classList.remove('hidden');
+            }
+        } catch (err) {
+            if (editingProjectId !== id) return;
+            keepExistingImgOnSave = true;
+            setImageLoadStatus('تعذر تحميل الصورة الحالية؛ سيتم الاحتفاظ بها عند حفظ التعديلات النصية ما لم تختر صورة جديدة.', true);
+        } finally {
+            if (editingProjectId === id) {
+                btn.innerHTML = 'حفظ المشروع والنشر';
+                btn.disabled = false;
+            }
         }
     }
 
     async function deleteProject(id) {
-        if(confirm('هل أنت متأكد من حذف هذا المشروع نهائياً؟ ستختفي بياناته من الموقع.')) {
+        if (!db) {
+            alert("تعذر الاتصال بقاعدة البيانات حالياً. تحقق من الاتصال بالإنترنت.");
+            return;
+        }
+        if (confirm('هل أنت متأكد من حذف هذا المشروع نهائياً؟ ستختفي بياناته من الموقع.')) {
             try {
                 await db.collection("projects").doc(id).delete();
+                projectImageCache.delete(id);
                 showActionToast('تم حذف المشروع نهائياً');
-                await loadDataFromFirebase();
-            } catch(e) {
-                alert("حدث خطأ أثناء الحذف.");
+                await loadDataFromFirebase(true);
+            } catch (e) {
+                const msg = e && (e.code || e.message) ? `${e.code || ''} ${e.message || ''}`.trim() : String(e);
+                alert("حدث خطأ أثناء الحذف:\n" + msg);
             }
         }
     }
@@ -1094,12 +1522,11 @@
     /* ---------------------------------------------------
        8. تبويبات الإدارة وتنبيهات النجاح (Toast)
     --------------------------------------------------- */
-
     document.querySelectorAll('.admin-sidebar-item').forEach(btn => {
         btn.addEventListener('click', (e) => {
             document.querySelectorAll('.admin-sidebar-item').forEach(b => b.classList.remove('active', 'bg-red-100', 'text-ycr-red'));
             e.currentTarget.classList.add('active', 'bg-red-100', 'text-ycr-red');
-            
+
             const target = e.currentTarget.getAttribute('data-target');
             document.querySelectorAll('.admin-section').forEach(sec => sec.classList.add('hidden'));
             document.getElementById(target).classList.remove('hidden');
@@ -1118,16 +1545,13 @@
     /* ---------------------------------------------------
        9. نظام الدخول والانتقال لقائمة الجوال
     --------------------------------------------------- */
-
-    const loginModal = document.getElementById('login-modal');
-    const pubView = document.getElementById('public-view');
-    const adminView = document.getElementById('admin-view');
-
     document.getElementById('open-admin-login').addEventListener('click', () => {
         loginModal.classList.remove('hidden');
         loginModal.classList.add('flex');
-        document.getElementById('admin-password').value = '';
+        const passInput = document.getElementById('admin-password');
+        passInput.value = '';
         document.getElementById('login-error').classList.add('hidden');
+        setTimeout(() => passInput.focus(), 100);
     });
 
     document.getElementById('login-cancel').addEventListener('click', () => {
@@ -1135,30 +1559,42 @@
         loginModal.classList.remove('flex');
     });
 
-    document.getElementById('login-submit').addEventListener('click', () => {
+    function handleAdminLogin() {
         const pass = document.getElementById('admin-password').value;
-        if(pass === 'YCR2026156') { 
+        if (pass === 'YCR2026156') {
             loginModal.classList.add('hidden');
             loginModal.classList.remove('flex');
             pubView.classList.add('hidden');
             adminView.classList.remove('hidden');
             adminView.classList.add('flex');
-            
+
             loadAdminSettings();
             renderAdminProjectsTable();
-            // إعادة طلب البيانات عند فتح لوحة الإدارة ثم تحديث الجدول بعد اكتمال القراءة
-            loadDataFromFirebase();
-            window.scrollTo(0,0);
+            if (projects.length === 0 && !projectsLoadPromise) {
+                loadDataFromFirebase(true);
+            }
+            // فحص تشخيصي خفيف لمقارنة SDK بالـ REST في Console الإدارة فقط
+            if (db) {
+                db.collection('projects').limit(1).get({ source: 'server' })
+                    .then(s => console.info('SDK server check:', s.size, 'fromCache:', s.metadata.fromCache))
+                    .catch(err => console.warn('SDK server check error:', err));
+            }
+            window.scrollTo(0, 0);
         } else {
             document.getElementById('login-error').classList.remove('hidden');
         }
+    }
+
+    document.getElementById('login-submit').addEventListener('click', handleAdminLogin);
+    document.getElementById('admin-password').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleAdminLogin();
     });
 
     document.getElementById('logout-btn').addEventListener('click', () => {
         adminView.classList.add('hidden');
         adminView.classList.remove('flex');
         pubView.classList.remove('hidden');
-        window.scrollTo(0,0);
+        window.scrollTo(0, 0);
     });
 
     // قائمة الجوال العامة
@@ -1172,68 +1608,84 @@
     });
 
     /* ===================================================
-       10. الجزء الجديد: دوال المشاركة وعرض النشاط المستقل
+       10. دوال المشاركة وعرض النشاط المستقل
     =================================================== */
+    document.getElementById('sp-img').addEventListener('error', (e) => {
+        e.currentTarget.src = DEFAULT_PLACEHOLDER_IMG;
+    });
 
-    let currentSharedProjectId = null;
-
-    // دالة فتح نشاط معين في نافذة منبثقة
-    function openSingleProject(id) {
+    async function openSingleProject(id) {
         const p = projects.find(x => x.id === id);
-        if(p) {
-            currentSharedProjectId = id;
-            document.getElementById('sp-img').src = p.img || 'https://via.placeholder.com/600x400?text=بدون+صورة';
-            document.getElementById('sp-cat').innerText = p.category;
-            document.getElementById('sp-date').innerText = p.date || 'غير محدد';
-            document.getElementById('sp-title').innerText = p.title;
-            document.getElementById('sp-desc').innerText = p.desc;
-            
-            document.getElementById('single-project-modal').classList.remove('hidden');
-            document.getElementById('single-project-modal').classList.add('flex');
-            
-            // تغيير رابط المتصفح ليصبح قابلاً للنسخ (بدون إعادة تحميل الصفحة)
-            window.history.pushState({}, '', '?project=' + id);
+        if (!p) return;
+
+        currentSharedProjectId = id;
+        document.getElementById('sp-img').src = isSafeImgUrl(p.img) || DEFAULT_PLACEHOLDER_IMG;
+        document.getElementById('sp-cat').innerText = p.category || 'عام';
+        document.getElementById('sp-date').innerHTML = `<i class="far fa-calendar-alt ml-1"></i> ${escapeHtml(p.date || 'غير محدد')}`;
+        document.getElementById('sp-title').innerText = p.title || 'بدون عنوان';
+        document.getElementById('sp-desc').innerText = p.desc || '';
+
+        const modal = document.getElementById('single-project-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        try {
+            window.history.pushState({}, '', '?project=' + encodeURIComponent(id));
+        } catch (_) {}
+
+        if (!p.imgLoaded) {
+            try {
+                await fetchProjectImageViaRest(p);
+                applyProjectImageToDom(p);
+            } catch (e) {
+                console.warn('تعذر تحميل صورة النشاط المفتوح:', e);
+            }
         }
     }
 
-    // دالة إغلاق نافذة النشاط
     function closeSingleProject() {
-        document.getElementById('single-project-modal').classList.add('hidden');
-        document.getElementById('single-project-modal').classList.remove('flex');
+        const modal = document.getElementById('single-project-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
         currentSharedProjectId = null;
-        
-        // إعادة الرابط لشكله الطبيعي الأساسي
-        window.history.pushState({}, '', window.location.pathname);
+
+        try {
+            window.history.pushState({}, '', window.location.pathname);
+        } catch (_) {}
     }
 
-    // دالة المشاركة عند الضغط على أيقونة المشاركة الصغيرة
-    function shareProject(id, title) {
-        const shareUrl = window.location.origin + window.location.pathname + '?project=' + id;
-        
-        // إذا كان المستخدم يتصفح من الجوال ولديه خاصية المشاركة (مثل واتساب/فيسبوك الأصلية)
+    function shareProject(id) {
+        const p = projects.find(x => x.id === id);
+        const title = (p && p.title) ? p.title : 'نشاط من مجلس شباب ريمة';
+        const shareUrl = window.location.origin + window.location.pathname + '?project=' + encodeURIComponent(id);
+
         if (navigator.share) {
             navigator.share({
                 title: 'مجلس شباب ريمة | ' + title,
                 text: 'شاهد هذا النشاط من مجلس شباب ريمة: ' + title,
                 url: shareUrl
             }).catch(console.error);
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl)
+                .then(() => showActionToast('تم نسخ رابط النشاط بنجاح!'))
+                .catch(() => prompt('انسخ رابط النشاط:', shareUrl));
         } else {
-            // إذا كان يتصفح من كمبيوتر عادي
-            navigator.clipboard.writeText(shareUrl);
-            showActionToast('تم نسخ رابط النشاط بنجاح!');
+            prompt('انسخ رابط النشاط:', shareUrl);
         }
     }
 
-    // دالة المشاركة عبر واتساب من داخل نافذة قراءة النشاط
     function shareCurrentProject() {
-        if(currentSharedProjectId) {
-            const p = projects.find(x => x.id === currentSharedProjectId);
-            const shareUrl = window.location.origin + window.location.pathname + '?project=' + currentSharedProjectId;
-            const text = encodeURIComponent('شاهد هذا النشاط من مجلس شباب ريمة:\n*' + p.title + '*\n\n' + shareUrl);
-            window.open('https://api.whatsapp.com/send?text=' + text, '_blank');
-        }
+        if (!currentSharedProjectId) return;
+        const p = projects.find(x => x.id === currentSharedProjectId);
+        const title = (p && p.title) ? p.title : 'نشاط من مجلس شباب ريمة';
+        const shareUrl = window.location.origin + window.location.pathname + '?project=' + encodeURIComponent(currentSharedProjectId);
+        const text = encodeURIComponent('شاهد هذا النشاط من مجلس شباب ريمة:\n*' + title + '*\n\n' + shareUrl);
+        window.open('https://api.whatsapp.com/send?text=' + text, '_blank');
     }
 
+    // بدء العرض والتحميل فوراً
+    renderPublicSettings();
+    loadDataFromFirebase();
 </script>
 
 </body>
